@@ -6,6 +6,7 @@ class Cliente:
         self.puerto = puerto
         self.client_socket = None
 
+# Configuracion y coneccion del socket cliente con el servidor
     def conectar(self):
         try:
             self.client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -15,7 +16,8 @@ class Cliente:
             print(f"[ERROR CLIENTE] No se pudo conectar: {e}")
             self.client_socket = None
 
-    def enviar_mensaje(self, mensaje):
+# Comunicacion con el servidor, envio de mensaje y recepcion de respuesta
+    def comunicarseConServidor(self, mensaje):
         try:
             self.client_socket.send(mensaje.encode())
             respuesta = self.client_socket.recv(1024).decode()
@@ -33,7 +35,7 @@ class Cliente:
                 if mensaje.lower() == "éxito":
                     print("[CLIENTE] Cerrando conexión...")
                     break
-                self.enviar_mensaje(mensaje)
+                self.comunicarseConServidor(mensaje)
 
         except KeyboardInterrupt:
             print("\n[CLIENTE] Interrupción del usuario")
